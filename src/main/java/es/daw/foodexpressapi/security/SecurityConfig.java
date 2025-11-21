@@ -83,7 +83,7 @@ public class SecurityConfig {
                 // Esto actúa antes del controlador
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**","/h2-console/**").permitAll() // pública para login/register
-                        .requestMatchers(HttpMethod.GET,"/api/**").permitAll() // si todos los get son público
+                        .requestMatchers(HttpMethod.GET,"/api/restaurants").permitAll() // si todos los get son públi
                         .anyRequest().authenticated()
                 )
                 .authenticationProvider(authenticationProvider())
