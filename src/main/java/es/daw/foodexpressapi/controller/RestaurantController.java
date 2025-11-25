@@ -1,6 +1,7 @@
 package es.daw.foodexpressapi.controller;
 
 import es.daw.foodexpressapi.dto.RestaurantDTO;
+import es.daw.foodexpressapi.entity.Restaurant;
 import es.daw.foodexpressapi.service.RestaurantService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -36,4 +37,16 @@ public class RestaurantController {
         }
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
     }
+
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PutMapping("/{id")
+    public ResponseEntity<RestaurantDTO> update (@PathVariable Long id, @RequestBody RestaurantDTO restaurantDTO){
+
+        RestaurantDTO result = restaurantService.update(id, restaurantDTO);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(result);
+
+    }
+
 }

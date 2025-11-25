@@ -5,6 +5,7 @@ import es.daw.foodexpressapi.entity.Restaurant;
 import es.daw.foodexpressapi.repository.RestaurantRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 import java.util.Optional;
@@ -30,6 +31,18 @@ public class RestaurantService {
 
     }
 
+
+    public RestaurantDTO update(Long id,  RestaurantDTO restaurantDTO){
+        Restaurant restaurant = restaurantRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Restaurant not found wit code" + id));
+
+        restaurant.setName(restaurantDTO.getName());
+        restaurant.setAddress(restaurantDTO.getAddress());
+        restaurant.setPhone(restaurantDTO.getPhone());
+
+        restaurantRepository.save(restaurant);
+        return this.toDTO(restaurant);
+    }
 
     public RestaurantDTO toDTO(Restaurant restaurant){
 //        RestaurantDTO restaurantDTO = new RestaurantDTO();
